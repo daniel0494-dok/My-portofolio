@@ -1,60 +1,149 @@
-import { createContext, useContext, useState, useEffect } from "react";
-import { products as initialProducts } from "../data/product";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+import { products as fallbackProducts } from "../data/product";
 
 const StoreContext = createContext();
 
-const PRODUCTS_STORAGE_KEY = "rk_product_v1";
-
+const API_URL = "https://6b0baa354c1437f1e5144458.mockapi.io/api/v1/products";
 const CART_STORAGE_KEY = "rk_cart_v1";
 
 export function StoreProvider({ children }) {
-  // === PRODUCTS STATE & CRUD ===
-  const [products, setProducts] = useState(() => {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // GET: Ambil seluruh produk dari MockAPI
+  const fetchProducts = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
     try {
-      const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
-      const parsed = saved ? JSON.parse(saved) : null;
-      return Array.isArray(parsed) && parsed.length > 0
-        ? parsed
-        : initialProducts;
-    } catch {
-      return initialProducts;
+      const response = await fetch(API_URL);
+      if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+      }
+      const data = await response.json();
+      setProducts(
+        Array.isArray(data) && data.length > 0 ? data : fallbackProducts,
+      );
+    } catch (err) {
+      console.error("Gagal mengambil data dari MockAPI:", err);
+      setError(err.message || "Gagal memuat data produk dari server.");
+      // Fallback ke data lokal agar aplikasi tetap berjalan saat offline
+      setProducts(fallbackProducts);
+    } finally {
+      setIsLoading(false);
     }
-  });
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(products));
-  }, [products]);
+    fetchProducts();
+  }, [fetchProducts]);
 
-  const addProduct = (newProduct) => {
-    setProducts((prev) => [{ ...newProduct, id: Date.now() }, ...prev]);
+  // POST: Tambah produk baru ke MockAPI
+  const addProduct = async (newProduct) => {
+    const formattedProduct = {
+      ...newProduct,
+      price: Number(newProduct.price) || 0,
+      sold: Number(newProduct.sold) || 0,
+      image: Array.isArray(newProduct.image)
+        ? newProduct.image
+        : newProduct.image
+          ? [newProduct.image]
+          : [],
+    };
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formattedProduct),
+      });
+      if (!response.ok) throw new Error("Gagal menambahkan produk ke API");
+      const created = await response.json();
+      setProducts((prev) => [created, ...prev]);
+    } catch (err) {
+      console.error("Error POST product:", err);
+      setProducts((prev) => [
+        { ...formattedProduct, id: String(Date.now()) },
+        ...prev,
+      ]);
+    }
   };
 
-  const updateProduct = (updatedProduct) => {
-    setProducts((prev) =>
-      prev.map((item) =>
-        item.id === updatedProduct.id ? updatedProduct : item,
-      ),
-    );
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === updatedProduct.id
-          ? { ...item, ...updatedProduct, qty: item.qty }
-          : item,
-      ),
-    );
+  const updateProduct = async (updatedProduct) => {
+    const formattedProduct = {
+      ...updatedProduct,
+      price: Number(updatedProduct.price) || 0,
+      image: Array.isArray(updatedProduct.image)
+        ? updatedProduct.image
+        : updatedProduct.image
+          ? [updatedProduct.image]
+          : [],
+    };
+
+    try {
+      const response = await fetch(`${API_URL}/${updatedProduct.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formattedProduct),
+      });
+      if (!response.ok) throw new Error("Gagal memperbarui produk di API");
+      const saved = await response.json();
+
+      setProducts((prev) =>
+        prev.map((item) =>
+          String(item.id) === String(saved.id) ? saved : item,
+        ),
+      );
+      setCart((prev) =>
+        prev.map((item) =>
+          String(item.id) === String(saved.id)
+            ? { ...item, ...saved, qty: item.qty }
+            : item,
+        ),
+      );
+    } catch (err) {
+      console.error("Error PUT product:", err);
+      setProducts((prev) =>
+        prev.map((item) =>
+          String(item.id) === String(formattedProduct.id)
+            ? formattedProduct
+            : item,
+        ),
+      );
+    }
   };
 
-  const deleteProduct = (id) => {
-    setProducts((prev) => prev.filter((item) => item.id !== id));
-    setCart((prev) => prev.filter((item) => item.id !== id));
+  // DELETE: Hapus produk dari MockAPI
+  const deleteProduct = async (id) => {
+    try {
+      const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Gagal menghapus produk dari API");
+
+      setProducts((prev) =>
+        prev.filter((item) => String(item.id) !== String(id)),
+      );
+      setCart((prev) => prev.filter((item) => String(item.id) !== String(id)));
+    } catch (err) {
+      console.error("Error DELETE product:", err);
+      setProducts((prev) =>
+        prev.filter((item) => String(item.id) !== String(id)),
+      );
+      setCart((prev) => prev.filter((item) => String(item.id) !== String(id)));
+    }
   };
 
   const resetProducts = () => {
-    setProducts(initialProducts);
-    localStorage.removeItem(PRODUCTS_STORAGE_KEY);
+    fetchProducts();
   };
 
-  // === CART STATE & ACTIONS ===
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -72,10 +161,14 @@ export function StoreProvider({ children }) {
 
   const addToCart = (product) => {
     setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
+      const existing = prev.find(
+        (item) => String(item.id) === String(product.id),
+      );
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
+          String(item.id) === String(product.id)
+            ? { ...item, qty: item.qty + 1 }
+            : item,
         );
       }
       return [...prev, { ...product, qty: 1 }];
@@ -86,20 +179,20 @@ export function StoreProvider({ children }) {
     setCart((prev) =>
       prev
         .map((item) =>
-          item.id === id ? { ...item, qty: item.qty + delta } : item,
+          String(item.id) === String(id)
+            ? { ...item, qty: item.qty + delta }
+            : item,
         )
         .filter((item) => item.qty > 0),
     );
   };
 
   const removeFromCart = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
+    setCart((prev) => prev.filter((item) => String(item.id) !== String(id)));
   };
 
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-  //   == DOCUMENT TITLE ==
 
   useEffect(() => {
     if (totalItems > 0) {
@@ -113,6 +206,10 @@ export function StoreProvider({ children }) {
     <StoreContext.Provider
       value={{
         products,
+        isLoading,
+        error,
+        fetchProducts,
+        resetProducts,
         addProduct,
         updateProduct,
         deleteProduct,

@@ -7,8 +7,11 @@ export const products = [
     price: 599000,
     tags: ["75%", "CNC ALU", "GASKET"],
     sold: 100,
-    image:
-      "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://down-id.img.susercontent.com/file/id-11134207-7ra0g-mdd2ryxgb6n855",
+      "https://www.pbtech.co.nz/imgprod/K/E/KEYLBK1007.jpg?h=895770653",
+      "https://www.aulastar.com/uploads/allimg/20250703/1-250F3164HX03.jpg",
+    ],
     desc: "Barebone kit 75% berbahan aluminium CNC solid dengan rotary knob taktil dan struktur gasket mount untuk suara thocky maksimal.",
     specs: {
       Layout: "75% (81 Keys + Tactile Knob)",
@@ -25,8 +28,11 @@ export const products = [
     price: 849000,
     tags: ["75%", "TRI-MODE", "PRE-BUILT"],
     sold: 99,
-    image:
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://www.aulagaming.com/cdn/shop/files/AULA_F75PRO.webp?v=1763003939",
+      "https://www.aulagaming.com/cdn/shop/files/F75_WH_850x850px_d9a4fc56-efd6-44e0-bc09-53738fe80baf.webp?v=1779097832",
+      "https://www.aulagaming.com/cdn/shop/files/F75.png-3_WH_850x850px_416df58b-3a09-460d-8f65-eb303bbc4b8b.webp?v=1779097779",
+    ],
     desc: "Mechanical keyboard pre-built 75% paling populer dengan konektivitas Tri-Mode (2.4GHz, Bluetooth, Wired) dan 5 lapis peredam akustik.",
     specs: {
       Layout: "75% Compact + Multi-Function Knob",
@@ -43,8 +49,11 @@ export const products = [
     price: 43000,
     tags: ["LINEAR 40G", "5-PIN", "DEEP THOCK"],
     sold: 70,
-    image:
-      "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://en.akkogear.com/wp-content/uploads/2024/06/Akko-Rosewood-Switch.png",
+      "https://en.akkogear.com/wp-content/uploads/2024/06/Akko-Rosewood-Switch.png",
+      "https://en.akkogear.com/wp-content/uploads/2024/06/Akko-Rosewood-Switch.png",
+    ],
     desc: "Switch linear ringan dengan karakter suara rendah dan dalam (deep thocky), sudah ter-lubrikasi presisi dari pabrik.",
     specs: {
       Type: "Linear (Factory Lubed)",
@@ -61,8 +70,11 @@ export const products = [
     price: 35000,
     tags: ["LINEAR 45G", "LONG POLE", "CLACKY"],
     sold: 150,
-    image:
-      "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://res.cloudinary.com/milktooth/image/upload/c_limit,w_1080/f_auto/q_auto/v1775116987/switch-photos/Grape%20Soda/Grape_Soda_1_dgkufl?_a=BAVAZGE80",
+      "https://res.cloudinary.com/milktooth/image/upload/c_limit,w_1080/f_auto/q_auto/v1775116987/switch-photos/Grape%20Soda/Grape_Soda_2_fozzwb?_a=BAVAZGE80",
+      "https://res.cloudinary.com/milktooth/image/upload/c_limit,w_1080/f_auto/q_auto/v1775116987/switch-photos/Grape%20Soda/Grape_Soda_3_mn8iry?_a=BAVAZGE80",
+    ],
     desc: "Switch linear HMX dengan stem long-pole yang menghasilkan bottom-out crisp, tajam, dan minim stem wobble.",
     specs: {
       Type: "Linear Long-Pole (Factory Lubed)",
@@ -79,8 +91,11 @@ export const products = [
     price: 699000,
     tags: ["75%", "RAPID TRIGGER", "PBT"],
     sold: 76,
-    image:
-      "https://images.unsplash.com/photo-1601445638532-3c6f6c3aa1d6?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://media.shadow.co.id/product-images/1795153750723-a42a23b3ec8d7c3c0ee0d1f2.jpg",
+      "https://media.shadow.co.id/product-images/1795153750722-0d42b5bc16885a679875bc17.jpg",
+      "https://media.shadow.co.id/product-images/1795153750719-62537c8c09c1035fd9856e4c.jpg",
+    ],
     desc: "Keyboard kompetitif 75% Tri-Mode dengan dukungan fitur SOCD & respons latensi rendah untuk gaming maupun produktivitas harian.",
     specs: {
       Layout: "75% (82 Keys)",
@@ -97,8 +112,11 @@ export const products = [
     price: 33000,
     tags: ["LINEAR 50G", "PRE-LUBED", "CLASSIC"],
     sold: 300,
-    image:
-      "https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://mechboards.co.uk/cdn/shop/products/gateron-milky-yellow-proagatesw0216208-654186.png?v=1698604124&width=540",
+      "https://mechboards.co.uk/cdn/shop/products/gateron-milky-yellow-proagatesw0216208-590021.webp?v=1698532803&width=540",
+      "https://mechboards.co.uk/cdn/shop/products/gateron-milky-yellow-proagatesw0216208-444407.webp?v=1698532803&width=540",
+    ],
     desc: "Switch linear legendaris dengan milky housing untuk difusi RGB lembut dan feel tekanan yang konsisten serta halus.",
     specs: {
       Type: "Linear KS-3X1 Pro (Factory Lubed)",
@@ -115,8 +133,11 @@ export const products = [
     price: 1859000,
     tags: ["75%", "REAL WALNUT", "VIA"],
     sold: 177,
-    image:
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkx06aswN9yrE5ghmaCQY5LXbDMFIebSt2BxHl7xwJKaaGUImAnNNMIKw&s=10",
+      "https://womierkeyboard.com/cdn/shop/files/womier-wd75-75-via-support-wireless-wooden-keyboard-3987478.jpg?v=1773137603",
+      "https://womierkeyboard.com/cdn/shop/files/womier-wd75-75-via-support-wireless-wooden-keyboard-5532417.jpg?v=1773137602",
+    ],
     desc: "Edisi eksklusif menggunakan casing kayu Walnut asli bertekstur alami, dilengkapi FR4 plate dan dukungan kustomisasi penuh QMK/VIA.",
     specs: {
       "Case Material": "Natural North American Walnut Wood",
@@ -133,8 +154,11 @@ export const products = [
     price: 27000,
     tags: ["STABILIZER LUBE", "BRUSH 00", "MODDING"],
     sold: 96,
-    image:
-      "https://images.unsplash.com/photo-1595044426077-d36d9236d54a?auto=format&fit=crop&w=700&q=80",
+    image: [
+      "https://m.media-amazon.com/images/I/91h0Q9MF0CL.jpg",
+      "https://m.media-amazon.com/images/I/91h0Q9MF0CL.jpg",
+      "https://m.media-amazon.com/images/I/91h0Q9MF0CL.jpg",
+    ],
     desc: "Paket esensial stabilizer tuning berisi Dielectric Grease Permatex 22058 dan kuas presisi No. 00 untuk menghilangkan suara kawat rattle.",
     specs: {
       Contents: "Permatex 22058 (Repack/Tube) + Precision Brush",

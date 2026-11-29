@@ -44,10 +44,7 @@ export default function Navbar({ totalItems, onOpenCart }) {
               {isAdminPage ? "KEMBALI KE TOKO" : "ADMIN"}
             </Button>
           </Link>
-          <Button
-            onClick={() => setIsOpen((prev) => !prev)}
-            className={"md:hidden"}
-          >
+          <Button onClick={() => setIsOpen((prev) => !prev)}>
             <Menu className="h-5 w-5" />
           </Button>
         </div>

@@ -1,9 +1,10 @@
-// import { products } from "../data/product";
 import Button from "./ui/button";
 import Card from "./ui/card";
 import { useState } from "react";
+import { useStore } from "../context/StoreContext";
 
 export default function Catalogue({ products, onAddToCart }) {
+  const { isLoading, error } = useStore();
   // FILTER HANDLER
   const categoryBtn = ["ALL", "KEYBOARD", "SWITCH", "ACCESORIES", "KEYCAPS"];
 
@@ -68,6 +69,19 @@ export default function Catalogue({ products, onAddToCart }) {
           )}
         </div>
       </div>
+      {error && (
+        <div className="border border-brand-600 bg-brand-400 p-4 mb-6 font-mono text-xs text-brand-900">
+          [ WARNING: {error} — MENAMPILKAN DATA CADANGAN ]
+        </div>
+      )}
+
+      {isLoading ? (
+        <div className="border border-brand-600 bg-brand-400 p-12 text-center font-mono text-sm uppercase tracking-widest">
+          [ LOADING CATALOG DATA FROM API... ]
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      )}
 
       {filteredProduct.length === 0 ? (
         <div className="py-10 min-h-100 flex items-center justify-center">

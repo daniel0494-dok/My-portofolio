@@ -1,14 +1,17 @@
+import { Link } from "react-router-dom";
 import Button from "./button";
 import { amount } from "../../lib/utils";
 
 export default function Card({ image, tags, name, price, id, onAddToCart }) {
   return (
     <div className="border bg-brand-400 border-brand-600 flex flex-col">
-      <img
-        src={image}
-        className="aspect-square object-cover w-full"
-        alt={name}
-      />
+      <Link to={`/product/${id}`} className="block overflow-hidden group">
+        <img
+          src={Array.isArray(image) ? image[0] : image}
+          className="aspect-square object-cover w-full group-hover:scale-105 transition-transform duration-300"
+          alt={name}
+        />
+      </Link>
       <div className="p-6 flex flex-col flex-1">
         <div className="flex flex-wrap gap-2">
           {tags?.map((tag, index) => (
@@ -20,7 +23,11 @@ export default function Card({ image, tags, name, price, id, onAddToCart }) {
             </span>
           ))}
         </div>
-        <h4 className="text-xl font-bold text-brand-900 my-4">{name}</h4>
+        <Link to={`/product/${id}`} className="block group">
+          <h4 className="text-xl font-bold text-brand-300 hover:text-brand-900 duration-300 my-4">
+            {name}
+          </h4>
+        </Link>
 
         <div className="flex mt-auto pt-8 items-center justify-between">
           <span className="">{amount(price)}</span>

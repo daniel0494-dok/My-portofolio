@@ -207,7 +207,7 @@ export default function () {
 
         <div className="md:col-span-2 flex justify-end gap-2">
           {editingProduct && (
-            <Button type="button" onClick={resetProducts}>
+            <Button type="button" onClick={resetForm}>
               BATAL
             </Button>
           )}
