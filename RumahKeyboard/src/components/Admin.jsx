@@ -1,6 +1,7 @@
 import Button from "./ui/button";
 import { useStore } from "../context/StoreContext";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function () {
   const { products, addProduct, updateProduct, deleteProduct, resetProducts } =
@@ -90,6 +91,14 @@ export default function () {
 
     resetForm();
   };
+
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    localStorage.removeItem("rk_admin_auth");
+    localStorage.removeItem("rk_admin_user");
+    navigate("/login", { replace: true });
+  };
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 min-h-screen">
       {/* HEADER */}
@@ -102,6 +111,13 @@ export default function () {
             Kelola katalog produk RUMAH KEYBOARD ({products.length} item)
           </p>
         </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="border border-brand-600 px-4 py-2 text-xs font-bold uppercase hover:bg-brand-900 hover:text-brand-400 cursor-pointer"
+        >
+          LOGOUT
+        </button>
       </div>
       <form
         onSubmit={handleSubmit}
